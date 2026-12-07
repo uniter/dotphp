@@ -24,16 +24,7 @@ describe('DotPHP .transpile(...) integration - synchronous PHP transpilation', f
 
         expect(result).to.equal(
             nowdoc(function () {/*<<<EOS
-require('phpruntime/sync').compile(function(core) {
-  var createString = core.createString,
-    instrument = core.instrument,
-    line;
-  instrument(function() {
-    return line;
-  });
-  line = 1;
-  return (line = 1, createString("my result"));
-});
+require('phpruntime/sync').compile(function (core) {var createString = core.createString, instrument = core.instrument, line;instrument(function () {return line;});line = 1;return (line = 1, createString("my result"));});
 EOS
 */;}) // jshint ignore:line
         );
