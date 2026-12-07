@@ -17,7 +17,6 @@ var _ = require('microdash');
  * @param {Bootstrapper} bootstrapper
  * @param {Evaluator} evaluator
  * @param {Transpiler} transpiler
- * @param {Function} jsBeautify Beautify NPM package
  * @param {StdinReader} stdinReader
  * @param {string} mode
  * @constructor
@@ -28,7 +27,6 @@ function DotPHP(
     bootstrapper,
     evaluator,
     transpiler,
-    jsBeautify,
     stdinReader,
     mode
 ) {
@@ -44,10 +42,6 @@ function DotPHP(
      * @type {FileCompiler}
      */
     this.fileCompiler = fileCompiler;
-    /**
-     * @type {Function}
-     */
-    this.jsBeautify = jsBeautify;
     /**
      * @type {string}
      */
@@ -136,10 +130,7 @@ _.extend(DotPHP.prototype, {
      * @returns {string}
      */
     transpile: function (phpCode, filePath) {
-        var dotPHP = this,
-            js = dotPHP.transpiler.transpile(phpCode, filePath);
-
-        return dotPHP.jsBeautify(js, {indent_size: 2});
+        return this.transpiler.transpile(phpCode, filePath);
     }
 });
 

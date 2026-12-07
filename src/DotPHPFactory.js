@@ -29,7 +29,6 @@ var _ = require('microdash'),
     StreamFactory = require('./StreamFactory'),
     Stubber = require('./Stubber'),
     Transpiler = require('./Transpiler'),
-    jsBeautify = require('js-beautify'),
     microtime = require('microtime'),
     phpToAST = require('phptoast'),
     phpToJS = require('phptojs');
@@ -174,7 +173,6 @@ _.extend(DotPHPFactory.prototype, {
                 bootstrapper,
                 evaluator,
                 transpiler,
-                jsBeautify.js_beautify,
                 new StdinReader(factory.process.stdin),
                 mode
             );

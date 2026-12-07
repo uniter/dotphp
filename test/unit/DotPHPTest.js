@@ -25,7 +25,6 @@ describe('DotPHP', function () {
         dotPHP,
         evaluator,
         fileCompiler,
-        jsBeautify,
         requireExtension,
         stdinReader,
         transpiler;
@@ -34,7 +33,6 @@ describe('DotPHP', function () {
         bootstrapper = sinon.createStubInstance(Bootstrapper);
         evaluator = sinon.createStubInstance(Evaluator);
         fileCompiler = sinon.createStubInstance(FileCompiler);
-        jsBeautify = sinon.stub();
         requireExtension = sinon.createStubInstance(RequireExtension);
         stdinReader = sinon.createStubInstance(StdinReader);
         transpiler = sinon.createStubInstance(Transpiler);
@@ -45,7 +43,6 @@ describe('DotPHP', function () {
             bootstrapper,
             evaluator,
             transpiler,
-            jsBeautify,
             stdinReader,
             'psync'
         );
@@ -127,8 +124,7 @@ describe('DotPHP', function () {
 
     describe('transpile()', function () {
         beforeEach(function () {
-            transpiler.transpile.returns('return "my ugly JS";');
-            jsBeautify.withArgs('return "my ugly JS";').returns('return "my pretty JS";');
+            transpiler.transpile.returns('return "my output JS";');
         });
 
         it('should transpile the code with its file path', function () {
@@ -140,18 +136,9 @@ describe('DotPHP', function () {
             );
         });
 
-        it('should beautify the JS code before returning', function () {
+        it('should return the output JS', function () {
             expect(dotPHP.transpile('<?php print "my code";', '/path/to/my_module.php'))
-                .to.equal('return "my pretty JS";');
-        });
-
-        it('should indent the JS code by 2 spaces when beautifying', function () {
-            dotPHP.transpile('<?php print "my code";', '/path/to/my_module.php');
-
-            expect(jsBeautify).to.have.been.calledOnce;
-            expect(jsBeautify).to.have.been.calledWith(sinon.match.any, sinon.match({
-                'indent_size': 2
-            }));
+                .to.equal('return "my output JS";');
         });
     });
 });
